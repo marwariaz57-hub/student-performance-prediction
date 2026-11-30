@@ -19,7 +19,7 @@ from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
 
 ROOT = Path(__file__).resolve().parent
-DATA_PATH = ROOT / "data" / "student_performance.csv"
+DATA_PATH = ROOT / "student_performance.csv"
 MODEL_PATH = ROOT / "student_risk_model.joblib"
 OUTPUT_PATH = ROOT / "model_comparison.png"
 
