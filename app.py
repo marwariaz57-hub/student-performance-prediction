@@ -5,7 +5,7 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parent
 MODEL_PATH = ROOT / "student_risk_model.joblib"
-DATA_PATH = ROOT / "data" / "student_performance.csv"
+DATA_PATH = ROOT / "student_performance.csv"
 
 st.set_page_config(page_title="Student Performance Prediction", page_icon="🎓", layout="wide")
 
