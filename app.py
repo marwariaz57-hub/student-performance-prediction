@@ -2,6 +2,8 @@ from pathlib import Path
 import joblib
 import pandas as pd
 import streamlit as st
+import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parent
 MODEL_PATH = ROOT / "student_risk_model.joblib"
@@ -24,10 +26,19 @@ st.info(
 )
 
 if not MODEL_PATH.exists():
-    st.warning("The trained model has not been created yet. Run `python train_model.py` first, then restart this app.")
-    st.subheader("Dataset preview")
-    st.dataframe(data.head(10), use_container_width=True)
-    st.stop()
+    with st.spinner("Training machine learning models... Please wait."):
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "train_model.py")],
+            capture_output=True,
+            text=True
+        )
+
+    if result.returncode != 0:
+        st.error("Model training failed.")
+        st.code(result.stderr)
+        st.stop()
+
+    st.success("Machine learning models trained successfully!")
 
 bundle = joblib.load(MODEL_PATH)
 model = bundle["model"]
