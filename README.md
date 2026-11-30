@@ -1,5 +1,7 @@
 # Student Performance Prediction
 
+🚀 [OPEN LIVE APP] ( https://career-lens-marwa.streamlit.app/ )
+
 A beginner-friendly machine learning project that explores academic indicators and predicts whether a student may be at risk of poor academic performance.
 
 **Tech stack:** Python, Pandas, Scikit-learn, Matplotlib, Streamlit
